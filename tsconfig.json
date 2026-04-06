@@ -1,8 +1,56 @@
+// {
+//   "extends": "@react-native/typescript-config/tsconfig.json",
+//   "compilerOptions": {
+//     "typeRoots": ["node_modules/@types", "src/types"],
+//     "types": ["jest"],
+//     "baseUrl": "./",
+//     "paths": {
+//       "@assets/*": ["src/assets/*"],
+//       "@features/*": ["src/features/*"],
+//       "@navigation/*": ["src/navigation/*"],
+//       "@components/*": ["src/components/*"],
+//       "@unistyles/*": ["src/unistyles/*"],
+//       "@states/*": ["src/states/*"],
+//       "@services/*": ["src/services/*"],
+//       "@utils/*": ["src/utils/*"]
+//     }
+//   }
+// }
+
 {
   "extends": "@react-native/typescript-config",
   "compilerOptions": {
-    "types": ["jest"]
+    "target": "esnext",
+    "module": "esnext",
+    "lib": ["esnext"],
+    "jsx": "react-native",
+    "moduleResolution": "bundler", // Required for modern RN versions
+    "noEmit": true,
+    "isolatedModules": true,
+    "strict": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+
+    /* Path Aliases */
+    "baseUrl": "./",
+    "paths": {
+      "@assets/*": ["src/assets/*"],
+      "@features/*": ["src/features/*"],
+      "@navigation/*": ["src/navigation/*"],
+      "@components/*": ["src/components/*"],
+      "@unistyles/*": ["src/unistyles/*"],
+      "@states/*": ["src/states/*"],
+      "@services/*": ["src/services/*"],
+      "@utils/*": ["src/utils/*"]
+    },
+    "typeRoots": ["node_modules/@types", "src/types"],
+    "types": ["jest", "node"]
   },
-  "include": ["**/*.ts", "**/*.tsx"],
-  "exclude": ["**/node_modules", "**/Pods"]
+  "exclude": [
+    "node_modules",
+    "babel.config.js",
+    "metro.config.js",
+    "jest.config.js"
+  ]
 }
